@@ -1,0 +1,55 @@
+---
+layout: archive
+title: "Gallery"
+permalink: /gallery/
+author_profile: true
+---
+
+<style>
+  .gallery-set { margin: 0 0 2.5em; }
+  .gallery-set figcaption { margin: 0.6em 0 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1em; color: var(--ink-soft); }
+  .gallery-grid { display: grid; gap: 0.6em; width: 100%; }
+  .gallery-grid a { display: block; min-width: 0; min-height: 0; }
+  .gallery-grid img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+  .gallery-grid--one { max-width: 460px; }
+  .gallery-grid--two { grid-template-columns: 1fr 1fr; }
+  .gallery-grid--three { grid-template-columns: 9fr 8fr; }
+  .gallery-grid--three a:first-child { grid-row: span 2; }
+  @media (max-width: 600px) {
+    .gallery-grid--two, .gallery-grid--three { grid-template-columns: 1fr; }
+    .gallery-grid--three a:first-child { grid-row: auto; }
+  }
+</style>
+
+<figure class="gallery-set" style="display:block">
+  <div class="gallery-grid gallery-grid--one">
+    <a href="/images/gallery/pickleball.jpg"><img src="/images/gallery/pickleball.jpg" width="1200" height="1600" loading="lazy" alt="Binghang Lu holding a pickleball paddle and ball on a court beside border collies"></a>
+  </div>
+  <figcaption>In my free time, I enjoy playing pickleball and spending time with pets.</figcaption>
+</figure>
+
+<figure class="gallery-set" style="display:block">
+  <div class="gallery-grid gallery-grid--two">
+    <a href="/images/gallery/att-group.jpg"><img src="/images/gallery/att-group.jpg" width="1440" height="1080" loading="lazy" alt="Group photo outside a restaurant during the AT&amp;T Labs internship"></a>
+    <a href="/images/gallery/att-building.jpg"><img src="/images/gallery/att-building.jpg" width="1440" height="1080" loading="lazy" alt="Group selfie in front of an AT&amp;T building"></a>
+  </div>
+  <figcaption>I had a wonderful summer internship at AT&amp;T Labs in New Jersey.</figcaption>
+</figure>
+
+<figure class="gallery-set" style="display:block">
+  <div class="gallery-grid gallery-grid--three">
+    <a href="/images/gallery/brown-advisor.jpg"><img src="/images/gallery/brown-advisor.jpg" width="1200" height="1600" loading="lazy" alt="Binghang Lu and Ph.D. advisor on the steps of a stone building"></a>
+    <a href="/images/gallery/brown-gate.jpg"><img src="/images/gallery/brown-gate.jpg" width="1600" height="1200" loading="lazy" alt="Ornate iron gate at Brown University"></a>
+    <a href="/images/gallery/brown-green.jpg"><img src="/images/gallery/brown-green.jpg" width="1440" height="1080" loading="lazy" alt="People relaxing on a green at Brown University"></a>
+  </div>
+  <figcaption>Visiting Brown University with my Ph.D. advisor for a talk.</figcaption>
+</figure>
+
+<figure class="gallery-set" style="display:block">
+  <div class="gallery-grid gallery-grid--three">
+    <a href="/images/gallery/slc-mountains.jpg"><img src="/images/gallery/slc-mountains.jpg" width="1200" height="1600" loading="lazy" alt="Snowy mountains behind autumn trees and a church steeple"></a>
+    <a href="/images/gallery/slc-hills.jpg"><img src="/images/gallery/slc-hills.jpg" width="1600" height="1200" loading="lazy" alt="Hillside houses below snow-dusted hills"></a>
+    <a href="/images/gallery/slc-lake.jpg"><img src="/images/gallery/slc-lake.jpg" width="1600" height="1200" loading="lazy" alt="Sunset light on snowy mountains across the water"></a>
+  </div>
+  <figcaption>The beautiful landscape around Salt Lake City, Utah.</figcaption>
+</figure>
