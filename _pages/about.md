@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a graduate researcher in the [School of Electrical and Computer Engineering](https://engineering.purdue.edu/ECE) at **Purdue University**, advised in close collaboration with the Department of Mathematics. My work sits at the intersection of **large language models**, **continual learning**, and **AI for Science (AI4S)** — building optimization and learning algorithms that let modern models keep learning new tasks, respect physical laws, and stay reliable under distribution shift.
+I am a graduate researcher in the [School of Electrical and Computer Engineering](https://engineering.purdue.edu/ECE) at **Purdue University**, advised in close collaboration with the Department of Mathematics. My work sits at the intersection of **large language models**, **agentic AI**, **self-evolving agents**, **continual learning**, and **AI for Science (AI4S)** — building optimization and learning algorithms that let modern models keep learning new tasks, respect physical laws, and stay reliable under distribution shift.
 
 I work on questions like: *how do we update an LLM with new knowledge without erasing what it already knows?* *How do we train neural surrogates that obey conservation laws and PDEs at scale?* *What optimizers make both of these problems tractable?*
 
@@ -60,6 +60,7 @@ I work on questions like: *how do we update an LLM with new knowledge without er
 
 Reviewer for:
 
+- *Conference on Neural Information Processing Systems* (NeurIPS) 2026
 - *IEEE Transactions on Neural Networks and Learning Systems* (TNNLS)
 - *IEEE Data Science and Advanced Analytics* (DSAA)
 - *SIAM Multiscale Modeling and Simulation* (MMS)
@@ -73,4 +74,4 @@ Reviewer for:
 - 📍 610 Purdue Mall, West Lafayette, IN 47907, USA
 - 🔗 [Google Scholar](https://scholar.google.com/citations?user=EFPK9yoAAAAJ&hl=en) · [GitHub](https://github.com/jeremylu916) · [ORCID](https://orcid.org/0009-0001-6001-6632)
 
-I am always happy to talk about LLM post-training, continual learning theory, and physics-informed machine learning. If any of this resonates, feel free to reach out.
+I am always happy to talk about agentic AI, self-evolving agents, LLM post-training, continual learning theory, and physics-informed machine learning. If any of this resonates, feel free to reach out.
