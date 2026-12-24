@@ -1,0 +1,17 @@
+{% include base_path %}
+{% assign osd = site.publications | where: "permalink", "/publication/2026-osd" | first %}
+{% assign contramem = site.publications | where: "permalink", "/publication/2026-contramem" | first %}
+<div class="project">
+  <h3>{{ osd.title }}</h3>
+  <p class="paper__authors">{{ osd.authors }}</p>
+  <p class="paper__venue"><span class="tag">{{ osd.venue }}</span> <a href="{{ osd.paperurl }}">Paper</a></p>
+  <a href="{{ base_path }}/images/osd-fig1.png"><img src="{{ base_path }}/images/osd-fig1.png" width="1800" height="1173" alt="OSD overview: a continual task stream, a projected Euclidean update, and a spectral-norm update are combined into one dual-corrected, Muon-like update."></a>
+  <p>{{ osd.excerpt }}</p>
+</div>
+<div class="project">
+  <h3>{{ contramem.title }}</h3>
+  <p class="paper__authors">{{ contramem.authors }} <span class="paper__note">(* equal contribution)</span></p>
+  <p class="paper__venue"><span class="tag">{{ contramem.venue }}</span> <span class="tag tag--award">🏆 {{ contramem.award }}</span> <a href="{{ contramem.paperurl }}">Paper</a></p>
+  <a href="{{ base_path }}/images/contramem-fig2.png"><img src="{{ base_path }}/images/contramem-fig2.png" width="1800" height="1240" loading="lazy" alt="CONTRAMEM overview: trajectories from several models are contrasted by a Reflector, a Curator makes local edits to a memory bank, and the agent retrieves those memories at run time."></a>
+  <p>{{ contramem.excerpt }}</p>
+</div>

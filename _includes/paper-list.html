@@ -1,0 +1,17 @@
+{% comment %} Papers by year, newest first. include.skip_featured hides the two featured projects. {% endcomment %}
+{% assign papers = site.publications | sort: "date" | reverse %}
+{% assign year = "" %}
+{% for p in papers %}
+  {% if include.skip_featured and p.permalink == "/publication/2026-osd" %}{% continue %}{% endif %}
+  {% if include.skip_featured and p.permalink == "/publication/2026-contramem" %}{% continue %}{% endif %}
+  {% assign y = p.date | date: "%Y" %}
+  {% if y != year %}{% unless year == "" %}</ul>{% endunless %}
+<h3 class="paper-year">{{ y }}</h3>
+<ul class="paper-list">{% assign year = y %}{% endif %}
+  <li>
+    <span class="paper__title">{% if p.paperurl %}<a href="{{ p.paperurl }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span>
+    <span class="paper__authors">{{ p.authors }}</span>
+    <span class="paper__venue"><em>{{ p.venue }}</em>{% if p.award %} <span class="tag tag--award">🏆 {{ p.award }}</span>{% endif %}</span>
+  </li>
+{% endfor %}
+</ul>

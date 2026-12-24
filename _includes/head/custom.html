@@ -154,6 +154,22 @@
     border-radius: 4px;
   }
 
+  /* Featured projects, paper list, talk photos */
+  .project { margin: 0 0 2.5em; }
+  .project h3 { margin: 0 0 0.35em; }
+  .project p { margin: 0 0 0.6em; }
+  .project img { display: block; width: 100%; height: auto; margin: 0.6em 0 0.8em; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+  .paper-list { list-style: none; margin: 0; padding: 0; }
+  .paper-list li { margin: 0 0 1em; padding: 0; line-height: 1.5; }
+  .paper-list span.paper__title, .paper-list span.paper__authors, .paper-list span.paper__venue { display: block; }
+  .paper__title { font-weight: 600; }
+  .paper__authors, .paper__venue { font-size: 0.92em; color: var(--ink-soft); }
+  h3.paper-year { margin: 1.4em 0 0.6em; }
+  .tag { display: inline-block; padding: 0.05em 0.55em; border-radius: 4px; background: var(--accent-soft); color: #6b4e05; font-size: 0.9em; font-weight: 600; }
+  .talk-photos { margin: 0.6em 0 2em; }
+  .talk-photos img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 6px; }
+  .talk-photos--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75em; max-width: 640px; }
+
   /* Spacing on small screens */
   @media (max-width: 768px) {
     .page__content h2 { margin-top: 1.6em; }

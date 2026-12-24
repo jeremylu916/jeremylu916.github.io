@@ -12,6 +12,7 @@ My research spans three closely interacting threads — **Large Language Models 
 
 I study **post-training** of large language and reasoning models — in particular, how the *geometry* of the optimizer shapes what a model learns, forgets, and refuses.
 
+- **CONTRAMEM** *(NeurIPS-CLEA 2026 Best Paper)* — self-evolving procedural memory for computer-use agents, learned by contrasting trajectories from several models. [[paper]](https://arxiv.org/abs/2608.22533)
 - **Chain of Risk** *(arXiv 2026)* — characterizes how chain-of-thought reasoning compounds safety failures in large reasoning models; introduces *adaptive multi-principle steering* as a step-wise mitigation. [[paper]](https://arxiv.org/abs/2605.05678)
 
 <figure>
@@ -27,11 +28,11 @@ I study **post-training** of large language and reasoning models — in particul
 
 I design optimizers and training schemes that let **pretrained LLMs keep learning** — absorbing new tasks, domains, and skills while preserving what they already know. My approach combines **spectral / orthogonal gradient projection** with the matrix-aware preconditioning of modern LLM optimizers.
 
-- **Muon-OGD** *(arXiv 2026)* — Muon-based spectral orthogonal gradient projection. Updates are restricted to spectral subspaces orthogonal to prior-task representations, giving forgetting-resistant adaptation without sacrificing Muon's efficiency. [[paper]](https://arxiv.org/abs/2605.08949)
+- **OSD** *(ICLR 2027)* — Orthogonal Spectral Descent. Minimizes a linearized loss over a spectral-norm ball while keeping updates orthogonal to a protected subspace from earlier tasks. An earlier version was titled *Muon-OGD*. [[paper]](https://arxiv.org/abs/2605.08949)
 
 <figure>
-  <img src="/images/muon-ogd-fig.png" alt="Muon-OGD overview: continual learning + projection geometry + spectral-norm Muon update." style="max-width:100%;border:1px solid #e6e8eb;border-radius:6px;">
-  <figcaption style="font-size:0.9em;color:#4a5159;margin-top:0.4em;"><strong>Muon-OGD.</strong> A projection-based continual-learning objective (Frobenius geometry) is combined with the spectral-norm geometry of the Muon update, yielding a dual gradient update that protects the subspace spanned by previous-task representations.</figcaption>
+  <img src="/images/osd-fig1.png" alt="OSD overview: continual task stream, projected Euclidean update, and spectral-norm update combined." style="max-width:100%;border:1px solid #e6e8eb;border-radius:6px;">
+  <figcaption style="font-size:0.9em;color:#4a5159;margin-top:0.4em;"><strong>OSD.</strong> Dual corrections shift the momentum matrix before the matrix-sign operation, so the Muon-like update respects the protected subspace.</figcaption>
 </figure>
 
 **Open questions I care about.** What is the right notion of "task subspace" for an LLM whose parameters are tied to language? Can spectral projections be made cheap enough to run at every step of post-training? How do we certify forgetting bounds without storing replay buffers?
@@ -42,17 +43,19 @@ I design optimizers and training schemes that let **pretrained LLMs keep learnin
 
 On the scientific side, I build **physics-informed and operator-learning** methods for PDEs — including the *nonlocal*, *high-dimensional*, and *stiff* regimes where classical solvers struggle — together with the optimization machinery needed to train them.
 
+- **RSI-PDEbench** *(arXiv 2026)* — a benchmark for self-improving agents in PDE solving. [[paper]](https://arxiv.org/abs/2611.14949)
 - **fPINN-DeepONet** *(JCP 2025)* — operator learning for multi-term time-fractional mixed diffusion–wave equations. [[paper]](https://doi.org/10.1016/j.jcp.2025.114184)
-- **iPINNER / MoPINNEnKF** *(JCP 2025)* — iterative PINN training coupled with ensemble Kalman filtering for calibrated parameter and state estimation. [[paper]](https://arxiv.org/abs/2506.00731)
+- **iPINNER** *(JCP 2026)* — iterative PINN training coupled with ensemble Kalman filtering for calibrated parameter and state estimation. [[paper]](https://doi.org/10.1016/j.jcp.2025.114592)
 - **AdamFLIP** *(arXiv 2026)* — adaptive feedback-linearization optimizer enforcing hard constraints in PINN training. [[paper]](https://arxiv.org/abs/2605.08408)
 
 <figure>
   <img src="/images/adamflip-fig.png" alt="AdamFLIP algorithm: feedback-linearization-corrected Adam update for hard-constrained PINN training." style="max-width:100%;border:1px solid #e6e8eb;border-radius:6px;">
   <figcaption style="font-size:0.9em;color:#4a5159;margin-top:0.4em;"><strong>AdamFLIP.</strong> A closed-form feedback-linearization multiplier projects the raw gradient onto the constraint tangent before standard Adam momentum and adaptive-step bookkeeping — enforcing the hard constraint <code>h(θ) = 0</code> step-by-step rather than via a soft penalty.</figcaption>
 </figure>
-- **Muon with Spectral Guidance** *(arXiv 2026)* — Muon augmented with spectrum-aware step sizes for stiff, multi-scale scientific-ML objectives. [[paper]](https://arxiv.org/abs/2602.16167)
+
+- **Muon with Spectral Guidance** *(JCP 2026)* — Muon augmented with spectrum-aware step sizes for stiff, multi-scale scientific-ML objectives. [[paper]](https://doi.org/10.1016/j.jcp.2026.115231)
 - **Neural-POD** *(arXiv 2026)* — plug-and-play neural-operator framework for infinite-dimensional functional nonlinear proper orthogonal decomposition. [[paper]](https://arxiv.org/abs/2602.15632)
-- **Morphy-Net** *(CMAME 2026, accepted)* — evolutionary multi-objective search with replica exchange for training physics-informed neural operators. [[paper]](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6253351)
+- **Morephy-Net** *(CMAME 2026)* — evolutionary multi-objective search with replica exchange for training physics-informed neural operators. [[paper]](https://doi.org/10.1016/j.cma.2026.119123)
 - **NSGA-PINN** *(Algorithms 2023)* — multi-objective NSGA-II training for PINNs; mitigates loss-balancing pathologies. [[paper]](https://doi.org/10.3390/a16040194)
 
 **Open questions I care about.** Can a single foundation operator model transfer across PDE families? How do we get rigorous a-posteriori error estimates for neural surrogates? What is the right inductive bias for fractional / nonlocal operators?
@@ -70,4 +73,4 @@ On the scientific side, I build **physics-informed and operator-learning** metho
 
 ---
 
-📄 A full list of papers, with categories aligned to the thrusts above, is on the [Publications page](/publications/). My most up-to-date record is on [Google Scholar](https://scholar.google.com/citations?user=EFPK9yoAAAAJ&amp;hl=en).
+📄 A full list of papers is on the [Publications page](/publications/). My most up-to-date record is on [Google Scholar](https://scholar.google.com/citations?user=EFPK9yoAAAAJ&amp;hl=en).
